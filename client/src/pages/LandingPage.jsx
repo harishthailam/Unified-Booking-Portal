@@ -417,7 +417,7 @@ const LandingPage = () => {
               className="form-check-label"
               htmlFor="flexSwitchCheckDefault"
             >
-              Return journey
+              Return journey to home
             </label>
           </div>
 
