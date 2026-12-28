@@ -304,8 +304,8 @@ const LandingPage = () => {
 
   const [departureStation, setDepartureStation] = useState("");
   const [destinationStation, setDestinationStation] = useState("");
-  const [departureDate, setDepartureDate] = useState();
-  const [returnDate, setReturnDate] = useState();
+  const [departureDate, setDepartureDate] = useState("");
+  const [returnDate, setReturnDate] = useState("");
 
   const [mode, setMode] = useState("train"); // 🔹 train | metro
 
