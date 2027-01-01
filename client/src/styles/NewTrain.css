@@ -1,59 +1,94 @@
-.NewTrainPage{
-    width: 100%;
-    height: fit-content;
-    padding-top: 18vh;
-    padding-bottom: 5vh;
-    display: flex;
-    justify-content: center;
+.rc-service-form {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
 }
 
-.NewTrainPageContainer{
-    width: 44%;
-    background-color: rgba(242, 245, 247, 0.753);
-    padding: 2vh 2%;
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
-    border-radius: 0.7rem;
-}
-.NewTrainPageContainer button{
-    width: 30%;
-    margin-left: 35%;
-}
-.NewTrainPageContainer h2{
-    margin: 0;
-    margin-bottom: 15px;
-    color: rgb(54, 104, 120);
-    text-align: center;
-}
-.NewTrainPageContainer p b{
-    font-weight: 600;
-}
-.NewTrainPageContainer span{
-    display: grid;
-    grid-template-columns: 67% 30%;
-    gap: 3%;
-}
-.NewTrainPageContainer .newTrainSpan1{
-    display: grid;
-    grid-template-columns: 54% 43%;
-    gap: 3%;
-}
-.NewTrainPageContainer .newTrainSpan2{
-    display: grid;
-    grid-template-columns: 48.5% 48.5%;
-    gap: 3%;
+.rc-form-section h3 {
+  margin: 0 0 14px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
-.new-passenger h4{
-    font-size: 1rem;
-    font-weight: 600;
-    color: rgb(48, 91, 114);
+.rc-stops-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-.new-passenger-inputs{
-    display: grid;
-    grid-template-columns: 49% 15% 30%;
-    gap: 3%;
+.rc-stops-header h3 {
+  margin: 0;
 }
-.new-passenger-inputs select{
-    padding-left: 12px;
+
+.rc-stops-header p {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.rc-stops-header-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rc-stops-empty {
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: rgba(8, 15, 29, 0.45);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.rc-stops-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rc-stop-edit-row {
+  display: grid;
+  grid-template-columns: 1.6fr 0.65fr 0.75fr 0.75fr auto;
+  gap: 10px;
+  align-items: end;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 15, 29, 0.56);
+  border: 1px solid var(--border);
+}
+
+.rc-stop-remove {
+  height: 43px;
+  padding: 0 12px;
+}
+
+.rc-form-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .rc-service-form {
+    padding: 20px;
+  }
+
+  .rc-stop-edit-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rc-stop-remove {
+    grid-column: 1 / -1;
+  }
 }

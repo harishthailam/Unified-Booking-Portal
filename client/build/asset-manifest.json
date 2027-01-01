@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/static/css/main.85c2a8b6.css",
+    "main.js": "/static/js/main.80194c60.js",
+    "static/js/787.c4e7f8f9.chunk.js": "/static/js/787.c4e7f8f9.chunk.js",
+    "static/media/train-hero.jpg": "/static/media/train-hero.6003cbf6c1d049c09b6d.jpg",
+    "index.html": "/index.html",
+    "main.85c2a8b6.css.map": "/static/css/main.85c2a8b6.css.map",
+    "main.80194c60.js.map": "/static/js/main.80194c60.js.map",
+    "787.c4e7f8f9.chunk.js.map": "/static/js/787.c4e7f8f9.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.85c2a8b6.css",
+    "static/js/main.80194c60.js"
+  ]
+}

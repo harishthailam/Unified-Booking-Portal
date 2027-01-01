@@ -1,32 +1,73 @@
-
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react';
 import { GeneralContext } from '../context/GeneralContext';
+import { AlertBanner } from './UI';
 
-const Login = ({setIsLogin}) => {
+const Login = ({ setIsLogin }) => {
+  const { email, setEmail, password, setPassword, login, authError, setAuthError, authLoading } =
+    useContext(GeneralContext);
+  const [showPassword, setShowPassword] = useState(false);
 
-  const {setEmail, setPassword, login} = useContext(GeneralContext);
-
-  const handleLogin = async (e) =>{
+  const handleLogin = async (e) => {
     e.preventDefault();
-    await login();
-  }
-  return (
-    <form className="authForm">
-        <h2>Login</h2>
-        <div className="form-floating mb-3 authFormInputs">
-            <input type="email" className="form-control" id="floatingInput" placeholder="name@example.com" 
-                                                                  onChange={(e) => setEmail(e.target.value)} />
-            <label htmlFor="floatingInput">Email address</label>
-        </div>
-            <div className="form-floating mb-3 authFormInputs">
-            <input type="password" className="form-control" id="floatingPassword" placeholder="Password" 
-                                                                  onChange={(e) => setPassword(e.target.value)} /> 
-            <label htmlFor="floatingPassword">Password</label>
-        </div>
-        <button type="submit" className="btn btn-primary" onClick={handleLogin}>Sign in</button>
+    await login({ email, password });
+  };
 
-        <p>Not registered? <span onClick={()=> setIsLogin(false)}>Register</span></p>
+  return (
+    <form className="rc-auth-form" onSubmit={handleLogin} noValidate>
+      <h2>Welcome back</h2>
+      <p className="rc-auth-subtitle">Sign in to book tickets and manage your journeys.</p>
+
+      <AlertBanner type="error" message={authError} onClose={() => setAuthError('')} />
+
+      <div className="rc-field">
+        <label htmlFor="loginEmail">Email Address</label>
+        <input
+          type="email"
+          id="loginEmail"
+          className="rc-input"
+          placeholder="you@example.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          autoComplete="email"
+          required
+        />
+      </div>
+
+      <div className="rc-field">
+        <label htmlFor="loginPassword">Password</label>
+        <div className="rc-password-wrap">
+          <input
+            type={showPassword ? 'text' : 'password'}
+            id="loginPassword"
+            className="rc-input"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            className="rc-password-toggle"
+            onClick={() => setShowPassword((prev) => !prev)}
+          >
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" className="rc-btn rc-btn-primary rc-btn-lg" disabled={authLoading}>
+        {authLoading ? 'Signing in...' : 'Sign In'}
+      </button>
+
+      <p className="rc-auth-switch">
+        New to RailConnect?{' '}
+        <button type="button" onClick={() => setIsLogin(false)}>
+          Create an account
+        </button>
+      </p>
     </form>
-  )
-}
-export default Login
+  );
+};
+
+export default Login;

@@ -1,14 +1,18 @@
-import { useEffect } from 'react';
+import React, { useContext } from 'react';
+import { Navigate } from 'react-router-dom';
+import { GeneralContext } from '../context/GeneralContext';
 
-const AuthProtector =  ({ children }) => {
+const AuthProtector = ({ children, allowedRoles }) => {
+  const { user } = useContext(GeneralContext);
+  const storedType = user?.usertype || localStorage.getItem('userType');
 
-  useEffect(() => {
+  if (!storedType) {
+    return <Navigate to="/auth" replace />;
+  }
 
-    if (!localStorage.getItem('userType')) {
-      window.location.href = '/';
-    }
-  }, [localStorage]);
-
+  if (Array.isArray(allowedRoles) && !allowedRoles.includes(storedType)) {
+    return <Navigate to={storedType === 'admin' ? '/admin' : '/'} replace />;
+  }
 
   return children;
 };

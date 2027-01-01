@@ -1,5 +1,4 @@
-.App{
- 
+.App {
   overflow-x: hidden;
-  height: fit-content;
+  min-height: 100vh;
 }

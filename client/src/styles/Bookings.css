@@ -1,62 +1,210 @@
-.user-bookingsPage{
-    margin: 13vh 0 0 0;
-    height: fit-content;
-    width: 100%;
+.rc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
-.user-bookingsPage h1{
-    color: rgb(73, 111, 138);
-    margin-left: 3vw;
+.rc-filter-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(13, 22, 40, 0.72);
+  border: 1px solid var(--border);
 }
 
-.user-bookings{
-
-    margin-top: 5vh;
-    width: 90%;
-    margin-left: 5%;
-    height: fit-content;
-    padding-bottom: 5vh;
-    display: grid;
-    grid-template-columns: 50% 50%;
-    row-gap: 30px;
+.rc-filter-pills button {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
 }
 
-.user-bookings .user-booking{
-
-    background-color: rgba(237, 239, 241, 0.212);
-    width: 90%;
-    margin-left: 5%;
-    padding: 3vh 2vw;
-    border-radius: 0.7rem;
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
-
-}
-.user-bookings .user-booking:hover{
-    box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 50px;
-}
-.user-bookings .user-booking span{
-    display: flex;
-    gap: 25px;
-    
+.rc-filter-pills button.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: #fff;
 }
 
-.user-bookings .user-booking p{
-    margin: 0;
-    margin-bottom: 3px;
-    color: rgb(46, 104, 135);
+.rc-toolbar-search {
+  max-width: 300px;
 }
-.user-bookings .user-booking p b{
 
-    font-weight: 600;
+.rc-tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 18px;
 }
-.user-bookings .user-booking ol{
-    margin: 0;   
-    font-size: 0.85rem;     
-}
-.user-bookings .user-booking ol b{
-   font-weight: 500;      
-}
-.user-bookings .user-booking button{
 
-    margin-top: 15px;
+.rc-ticket-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rc-ticket-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+
+.rc-ticket-card.cancelled {
+  opacity: 0.78;
+}
+
+.rc-ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rc-ticket-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rc-pnr {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(8, 15, 29, 0.8);
+  border: 1px solid var(--border);
+  color: #bae6fd;
+}
+
+.rc-ticket-route h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.rc-ticket-route h3 small {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.rc-ticket-endpoints {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.rc-ticket-endpoints svg {
+  color: var(--accent);
+}
+
+.rc-ticket-divider {
+  border-top: 1px dashed var(--border-strong);
+  margin: 2px 0;
+}
+
+.rc-ticket-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.rc-ticket-meta-grid small {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.rc-ticket-meta-grid strong {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.rc-ticket-price {
+  color: #6ee7b7 !important;
+  font-family: var(--font-display);
+  font-size: 1.05rem !important;
+}
+
+.rc-ticket-passengers small {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.rc-passenger-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rc-passenger-chip {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.rc-ticket-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.rc-ticket-contact {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.rc-ticket-payment {
+  color: #6ee7b7;
+  font-size: 0.74rem;
+}
+
+.rc-confirm-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #fecdd3;
+}
+
+@media (max-width: 640px) {
+  .rc-tickets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rc-ticket-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

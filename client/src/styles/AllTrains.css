@@ -1,62 +1,106 @@
-.allTrainsPage{
-    margin: 13vh 0 0 0;
-    height: fit-content;
-    width: 100%;
+.rc-count-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
 
-.allTrainsPage h1{
-    color: rgb(73, 111, 138);
-    margin-left: 3vw;
+.rc-count-label strong {
+  color: var(--text-primary);
 }
 
-.allTrains{
-
-    margin-top: 5vh;
-    width: 90%;
-    margin-left: 5%;
-    height: fit-content;
-    padding-bottom: 5vh;
-    display: grid;
-    grid-template-columns: 50% 50%;
-    row-gap: 30px;
+.rc-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 18px;
 }
 
-.allTrains .allTrains-train{
-
-    background-color: rgba(237, 239, 241, 0.212);
-    width: 90%;
-    margin-left: 5%;
-    padding: 3vh 2vw;
-    border-radius: 0.7rem;
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
-
-}
-.allTrains .allTrains-train:hover{
-    box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 50px;
-}
-.allTrains .allTrains-train span{
-    display: flex;
-    gap: 25px;
-    
+.rc-fleet-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
 }
 
-.allTrains .allTrains-train p{
-    margin: 0;
-    margin-bottom: 3px;
-    color: rgb(46, 104, 135);
+.rc-fleet-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glow);
 }
-.allTrains .allTrains-train p b{
 
-    font-weight: 600;
+.rc-fleet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-.allTrains .allTrains-train ol{
-    margin: 0;   
-    font-size: 0.85rem;     
-}
-.allTrains .allTrains-train ol b{
-   font-weight: 500;      
-}
-.allTrains .allTrains-train button{
 
-    margin-top: 15px;
+.rc-fleet-fare {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #6ee7b7;
+}
+
+.rc-fleet-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.rc-fleet-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.rc-fleet-route svg {
+  color: var(--accent);
+}
+
+.rc-fleet-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 15, 29, 0.58);
+  border: 1px solid var(--border);
+}
+
+.rc-fleet-stats small {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.rc-fleet-stats strong {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.rc-fleet-stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rc-stop-chip {
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.rc-fleet-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }

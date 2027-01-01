@@ -1,74 +1,115 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import '../styles/Navbar.css';
-import { useNavigate } from 'react-router-dom';
 import { GeneralContext } from '../context/GeneralContext';
+import { BrandLogo } from './UI';
+import { LogOutIcon } from './Icons';
 
 const Navbar = () => {
+  const { user, logout } = useContext(GeneralContext);
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    const navigate = useNavigate();
-    const usertype = localStorage.getItem('userType');
+  const userType = user?.usertype || localStorage.getItem('userType');
+  const displayName = user?.username || localStorage.getItem('username') || 'Account';
+  const initial = displayName.charAt(0).toUpperCase();
 
-    const {logout} = useContext(GeneralContext);
+  const closeMenu = () => setMenuOpen(false);
+
+  const customerLinks = [
+    { to: '/', label: 'Explore' },
+    { to: '/track', label: 'Live Track' },
+    { to: '/bookings', label: 'My Bookings' },
+  ];
+
+  const adminLinks = [
+    { to: '/admin', label: 'Dashboard' },
+    { to: '/track', label: 'Live Track' },
+    { to: '/all-bookings', label: 'Bookings' },
+    { to: '/all-trains', label: 'Trains' },
+    { to: '/all-metro', label: 'Metros' },
+    { to: '/all-users', label: 'Users' },
+    { to: '/new-train', label: '+ Train' },
+    { to: '/new-metro', label: '+ Metro' },
+  ];
+
+  const navLinks =
+    userType === 'admin'
+      ? adminLinks
+      : userType === 'customer'
+      ? customerLinks
+      : [
+          { to: '/', label: 'Explore' },
+          { to: '/track', label: 'Live Track' },
+        ];
 
   return (
-    <>
-        <div className="navbar">
+    <header className="rc-navbar">
+      <div className="rc-navbar-inner">
+        <BrandLogo
+          to={userType === 'admin' ? '/admin' : '/'}
+          subtitle={userType === 'admin' ? 'Admin Control' : 'Train & Metro'}
+        />
 
-        {!usertype ? 
-        
-            <>
-                <h3 >Rail Connect</h3>
+        <nav className={`rc-nav-links ${menuOpen ? 'open' : ''}`}>
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/' || item.to === '/admin'}
+              onClick={closeMenu}
+              className={({ isActive }) => `rc-nav-link ${isActive ? 'active' : ''}`}
+            >
+              {item.label}
+            </NavLink>
+          ))}
 
-                <div className="nav-options" >
-                    <p onClick={()=>navigate('/')}>Home</p>
-                    <p onClick={()=>navigate('/auth')}>Login</p>
-                </div>
-            
-            </>
-        :
-        
-        <>
-        {usertype === 'customer' ? 
-        
-        <>
-            <h3 >Rail Connect</h3>
-
-            <div className="nav-options" >
-
-                <p onClick={()=>navigate('/')}>Home</p>
-                <p onClick={()=>navigate('/bookings')}>Bookings</p>
-                <p onClick={logout}>Logout</p>
-
+          {!userType ? (
+            <button
+              type="button"
+              className="rc-btn rc-btn-primary rc-btn-sm rc-nav-cta"
+              onClick={() => {
+                closeMenu();
+                navigate('/auth');
+              }}
+            >
+              Sign In
+            </button>
+          ) : (
+            <div className="rc-nav-user">
+              <span className="rc-user-chip" title={displayName}>
+                <span className="rc-avatar">{initial}</span>
+                <span className="rc-user-name">{displayName}</span>
+                <span className={`rc-role-dot ${userType}`} />
+              </span>
+              <button
+                type="button"
+                className="rc-btn rc-btn-ghost rc-btn-sm"
+                onClick={() => {
+                  closeMenu();
+                  logout();
+                }}
+              >
+                <LogOutIcon size={15} />
+                <span>Logout</span>
+              </button>
             </div>
-        </>
-            :  usertype === 'admin' ?
+          )}
+        </nav>
 
-                    <>
-                        <h3 >SB TrainConnect (Admin)</h3>
-                        <div className="nav-options" >
+        <button
+          type="button"
+          className="rc-menu-toggle"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Toggle navigation"
+        >
+          <span className={menuOpen ? 'line1 open' : 'line1'} />
+          <span className={menuOpen ? 'line2 open' : 'line2'} />
+          <span className={menuOpen ? 'line3 open' : 'line3'} />
+        </button>
+      </div>
+    </header>
+  );
+};
 
-                            <p onClick={()=>navigate('/admin')}>Home</p>
-                            <p onClick={()=>navigate('/all-users')}>Users</p>
-                            <p onClick={()=>navigate('/all-bookings')}>Bookings</p>
-                            <p onClick={()=>navigate('/all-trains')}>Trains</p>
-                            <p onClick={()=>navigate('/all-metro')}>Metros</p>
-                            <p onClick={()=>navigate('/new-train')}>Add Train</p>
-                            <p onClick={()=>navigate('/new-metro')}>Add Metro</p>
-                            <p onClick={logout}>Logout</p>
-                        </div> 
-                    </>
-            
-                :
-
-                    ""
-
-        }
-        </>
-        }
-        </div>
-    
-    </>
-  )
-}
-
-export default Navbar
+export default Navbar;
